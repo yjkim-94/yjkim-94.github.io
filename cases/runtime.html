@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bulk RNA-seq runtime 단축 · [이름]</title>
+  <meta name="description" content="코드는 그대로 두고 실행 설정만 바꿔 bulk RNA-seq pipeline의 배치 처리 시간을 줄이고, 산출물이 같은지 확인한 사례입니다.">
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&family=Noto+Sans+KR:wght@300;400;500;700&family=JetBrains+Mono:wght@500&display=swap">
+  <link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <div class="bar">
+      <a class="brand" href="../index.html">[이름]</a>
+      <nav class="site-nav" aria-label="주 메뉴">
+        <a href="../index.html#cases">생물정보학</a>
+        <a href="../side.html">사이드 프로젝트</a>
+        <a href="../index.html#contact">연락</a>
+      </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <h1><span class="l1">Bulk RNA-seq</span> <span class="l2">runtime 단축</span></h1>
+    <p class="summary">코드는 건드리지 않고 실행 설정 하나만 바꿔 bulk RNA-seq pipeline의 배치 처리 시간을 33% 줄였고, 산출물이 같은지 함께 확인했습니다.</p>
+
+    <section aria-labelledby="problem">
+      <h2 id="problem">문제</h2>
+      <p>처리 속도를 높이고 싶었지만, 결과가 조금이라도 바뀌면 이전 데이터와 비교할 수 없게 됩니다.</p>
+    </section>
+
+    <section aria-labelledby="method">
+      <h2 id="method">방법</h2>
+      <ul>
+        <li>pipeline 코드는 그대로 두고 추가 설정 파일로 한 번에 하나만 바꿨습니다: 작업 디스크 위치, 메모리, 동시 실행 profile.</li>
+        <li>기존 설정과 정순·역순으로 번갈아 반복 측정하고, 매 실행 전에 입력 파일의 page cache를 비워 디스크 효과가 가려지지 않게 했습니다.</li>
+        <li>정렬 스레드 수는 결과를 바꿀 수 있어 고정했고, 산출물이 같아야만 채택했습니다. 같음의 기준은 유전자 count 차이 1 이하(같은 설정을 반복 실행해도 생기는 수준)와 미생물 결과의 작은 read 수 차이입니다.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="result">
+      <h2 id="result">결과</h2>
+      <figure>
+        <svg class="fig fig-d" viewBox="0 0 440 196" role="img" aria-label="4샘플 배치의 상대 처리 시간. 기존 설정 100, 작업 디스크만 빠른 디스크로 바꾸면 80(−20%), 동시 실행 profile만 바꾸면 67(−33%). 각 변경은 기존 설정과 따로 비교했습니다.">
+          <text x="10" y="22" font-size="16" font-weight="700">기존 설정 100</text>
+          <rect x="10" y="30" width="420" height="26" rx="6" fill="#d5d9d0"/>
+          <text x="10" y="88" font-size="16" font-weight="700">작업 디스크만 빠른 디스크로 80 (−20%)</text>
+          <rect x="10" y="96" width="336.0" height="26" rx="6" fill="#9cc3bd"/>
+          <text x="10" y="154" font-size="16" font-weight="700">동시 실행 profile만 변경 67 (−33%)</text>
+          <rect x="10" y="162" width="281.4" height="26" rx="6" fill="#c9962b"/>
+        </svg>
+        <svg class="fig fig-m" viewBox="0 0 300 196" role="img" aria-label="4샘플 배치의 상대 처리 시간. 기존 설정 100, 작업 디스크만 빠른 디스크로 바꾸면 80(−20%), 동시 실행 profile만 바꾸면 67(−33%). 각 변경은 기존 설정과 따로 비교했습니다.">
+          <text x="10" y="22" font-size="14" font-weight="700">기존 설정 100</text>
+          <rect x="10" y="30" width="280" height="26" rx="6" fill="#d5d9d0"/>
+          <text x="10" y="88" font-size="14" font-weight="700">작업 디스크만 빠른 디스크로 80 (−20%)</text>
+          <rect x="10" y="96" width="224.0" height="26" rx="6" fill="#9cc3bd"/>
+          <text x="10" y="154" font-size="14" font-weight="700">동시 실행 profile만 변경 67 (−33%)</text>
+          <rect x="10" y="162" width="187.6" height="26" rx="6" fill="#c9962b"/>
+        </svg>
+        <figcaption>기존 설정을 100으로 둔 상대 처리 시간. 두 변경은 각각 따로 측정했고, 산출물은 허용 오차 안에서 같았습니다(유전자 count 차이 1 이하는 결과를 보고 추가한 기준, 미생물 read 수 차이 최대 1은 사전 기준 이내).</figcaption>
+      </figure>
+      <p>메모리 설정 변경은 효과가 채택 기준(10%)에 못 미쳐 쓰지 않았습니다.</p>
+    </section>
+
+    <section aria-labelledby="limits">
+      <h2 id="limits">한계</h2>
+      <ul>
+        <li>서버 한 대, 4샘플 배치 기준입니다. 다른 서버에서는 디스크 변경이 4샘플 배치에서만 기준을 넘어 채택하지 않았습니다. 서버마다 다시 재야 합니다.</li>
+        <li>count 허용 오차는 처음 계획한 완전 일치 기준에서 판정이 멈춘 뒤, 결과를 보고 추가한 기준입니다.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="code">
+      <h2 id="code">코드·데이터</h2>
+      <p>측정 데이터는 고객 샘플이라 공개하지 않습니다. 측정 설계는 요청 시 설명드립니다.</p>
+    </section>
+
+    <a class="back" href="../index.html#cases">← 처음으로</a>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">© 2026 [이름]</div>
+  </footer>
+  <script src="../js/site.js"></script>
+</body>
+</html>

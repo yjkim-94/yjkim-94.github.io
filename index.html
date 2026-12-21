@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>[이름] · 생물정보학 포트폴리오</title>
+  <meta name="description" content="RNA-seq, WGS, WES 분석과 pipeline 개발 사례를 problem, method, result, limits 순서로 정리한 포트폴리오입니다.">
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&family=Noto+Sans+KR:wght@300;400;500;700&family=JetBrains+Mono:wght@500&display=swap">
+  <link rel="stylesheet" href="css/site.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./js/vendor/three/build/three.module.js",
+        "three/addons/": "./js/vendor/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body class="home">
+  <div class="frame">
+    <section class="hero" aria-label="소개">
+      <div class="aurora" aria-hidden="true">
+        <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div>
+      </div>
+      <div class="grain" aria-hidden="true"></div>
+
+      <div class="hero-inner">
+        <header class="site-header">
+          <div class="bar">
+            <a class="brand" href="index.html">[이름]</a>
+            <nav class="site-nav" aria-label="주 메뉴">
+              <a href="#cases">생물정보학</a>
+              <a href="side.html">사이드 프로젝트</a>
+              <a href="#contact">연락</a>
+            </nav>
+          </div>
+        </header>
+
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <h1><span class="l1">검증까지 끝내는</span> <span class="l2">bioinformatician</span></h1>
+            <p class="hero-lede">RNA-seq, WGS, WES 데이터를 분석하고 pipeline을 만듭니다. 분석은 정답 세트로 검증하고, pipeline은 기존 결과와 대조한 뒤 배포합니다.</p>
+            <div class="actions">
+              <a class="btn" href="#cases">사례 보기</a>
+              <a class="btn btn-line" href="#contact">연락하기</a>
+            </div>
+            <p class="career">[회사·직함·기간]</p>
+          </div>
+
+          <div class="helix-card" id="helix-card">
+            <canvas id="helix-stage" aria-hidden="true"></canvas>
+            <div class="labels">
+              <svg id="helix-leaders" aria-hidden="true"></svg>
+              <a class="chip" data-node="0" href="cases/donor-matching.html">Donor matching</a>
+              <a class="chip" data-node="1" href="cases/nextflow-migration.html">Nextflow 이전</a>
+              <a class="chip" data-node="2" href="cases/runtime.html">Runtime −33%</a>
+              <a class="chip" data-node="3" href="side.html">사이드 · justmade-studio</a>
+            </div>
+            <p class="fallback">3D 시각화를 표시할 수 없는 환경입니다. 아래 사례 카드에서 각 사례를 열 수 있습니다.</p>
+            <noscript><p class="noscript-note">3D 시각화는 JavaScript가 필요합니다. 아래 사례 카드에서 각 사례를 열 수 있습니다.</p></noscript>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <main>
+      <section class="section" id="cases" aria-labelledby="cases-title">
+        <div class="wrap">
+          <h2 id="cases-title">사례</h2>
+          <ul class="case-grid">
+            <li>
+              <a class="case-card" href="cases/donor-matching.html">
+                <span class="card-name">Donor matching</span>
+                <span class="card-big">130<span class="of">/130</span></span>
+                <span class="card-sub">RNA–DNA assignment 정답</span>
+                <span class="card-viz bar-full" aria-hidden="true"><i></i></span>
+                <span class="card-row"><span>같은 사람 쌍</span><span class="num">180/180</span></span>
+                <span class="card-row"><span>다른 사람 쌍 오판</span><span class="num">0/8,200</span></span>
+                <span class="card-foot">Geuvadis + 1000 Genomes DNA 정답</span>
+              </a>
+            </li>
+            <li>
+              <a class="case-card" href="cases/nextflow-migration.html">
+                <span class="card-name">Bash → Nextflow</span>
+                <span class="card-big">5<span class="of">/5</span></span>
+                <span class="card-sub">산출물 같음</span>
+                <span class="card-viz bar-five" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+                <span class="card-note">counts · summary · strandedness · microbe · QC 표</span>
+                <span class="card-foot">축소 입력 2샘플, 줄 단위 대조</span>
+              </a>
+            </li>
+            <li>
+              <a class="case-card" href="cases/runtime.html">
+                <span class="card-name">Runtime</span>
+                <span class="card-big">−33%</span>
+                <span class="card-sub">서버 한 대, 4샘플 배치 처리 시간</span>
+                <span class="card-viz hbars" aria-hidden="true">
+                  <span class="hbar"><span>기존</span><b><i></i></b></span>
+                  <span class="hbar is-profile"><span>profile</span><b><i></i></b></span>
+                </span>
+                <span class="card-foot">설정 하나만 변경, 허용 오차 내 같은 산출물</span>
+              </a>
+            </li>
+            <li>
+              <a class="case-card is-side" href="side.html">
+                <span class="card-name">사이드 · justmade-studio</span>
+                <span class="card-big">6<span class="unit"> 단계</span></span>
+                <span class="card-sub">LLM agent 콘텐츠 제작</span>
+                <span class="flow" aria-hidden="true"><b></b><i></i><b></b><i></i><b></b><i></i><b></b><i></i><b></b><i></i><b></b></span>
+                <span class="card-note">조사 · 카피 · 렌더 · 리뷰 · 캡션 · 게시</span>
+                <span class="card-foot">Claude Code 플러그인</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section" id="contact" aria-labelledby="contact-title">
+        <div class="wrap">
+          <h2 id="contact-title">연락</h2>
+          <div class="contact-card">
+            <ul class="contact-list">
+              <li><span>이메일</span><a href="mailto:you@example.com">[이메일]</a></li>
+              <li><span>GitHub</span><a href="#" aria-disabled="true">[링크]</a></li>
+              <li><span>LinkedIn</span><a href="#" aria-disabled="true">[링크]</a></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">© 2026 [이름]</div>
+    </footer>
+  </div>
+  <script type="module">
+    // fallback 문구는 기본 숨김. import map 미지원이거나 helix.js(three.js 포함) 로드가 실패하면 .no-webgl 로 보인다.
+    const card = document.getElementById("helix-card");
+    if (HTMLScriptElement.supports && !HTMLScriptElement.supports("importmap")) card.classList.add("no-webgl");
+    else import("./js/helix.js").catch(() => card.classList.add("no-webgl"));
+  </script>
+  <script src="js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RNA-seq SNP donor matching · [이름]</title>
+  <meta name="description" content="bulk RNA-seq BAM의 SNP만으로 같은 사람의 샘플을 찾고 혼입을 선별할 수 있는지 공개 데이터 네 단계로 검증한 사례입니다.">
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&family=Noto+Sans+KR:wght@300;400;500;700&family=JetBrains+Mono:wght@500&display=swap">
+  <link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <div class="bar">
+      <a class="brand" href="../index.html">[이름]</a>
+      <nav class="site-nav" aria-label="주 메뉴">
+        <a href="../index.html#cases">생물정보학</a>
+        <a href="../side.html">사이드 프로젝트</a>
+        <a href="../index.html#contact">연락</a>
+      </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <h1><span class="l1">RNA-seq SNP</span> <span class="l2">donor matching</span></h1>
+    <p class="summary">bulk RNA-seq BAM의 SNP만으로 같은 사람의 샘플을 찾고, 다른 사람의 RNA가 섞였는지 선별할 수 있는지 공개 데이터 네 단계로 검증했습니다.</p>
+
+    <section aria-labelledby="problem">
+      <h2 id="problem">문제</h2>
+      <p>샘플이 뒤바뀌거나 다른 사람의 RNA가 섞이면 downstream 분석 결과가 틀어집니다. 별도 DNA 검사 없이 이미 있는 RNA-seq BAM으로 이를 확인할 수 있는지가 질문이었습니다.</p>
+    </section>
+
+    <section aria-labelledby="method">
+      <h2 id="method">방법</h2>
+      <ul>
+        <li>발현 부위의 흔한 SNP 17,266개에서 somalier로 샘플별 genotype을 요약하고, 샘플 쌍의 relatedness가 0.75 이상이면 같은 사람으로 판정했습니다.</li>
+        <li>읽힌 SNP가 부족한 쌍은 음성으로 세지 않고 판정 불가로 따로 집계했습니다. 판정 규칙은 결과를 보기 전에 고정했습니다.</li>
+        <li>혼입 선별은 같은 사람 짝 샘플이 한 염기만 가진 위치에서 다른 염기가 섞여 나오는 비율로 했습니다.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="result">
+      <h2 id="result">결과</h2>
+      <figure>
+        <svg class="fig fig-d" viewBox="0 0 620 449" role="img" aria-label="검증 단계 네 가지. 1단계 GSE121212에서 같은 환자 53/54쌍 회수, 오판 0/10,677. 2단계 GSE121212 기반 합성에서 10M 이상 2% 혼입 29–30/30 검출, 섞지 않은 샘플 오검출 0. 3단계 공개 4개 cohort 936샘플, SNP 호출 위치 2,000개 이상인 쌍 기준 GSE157194 185/185 회수, 저depth GSE154200 49/49, 재현되지 않은 2개 cohort는 원인 미확정. 4단계 Geuvadis DNA 정답 대비 assignment 130/130, 혼입 선별은 섞지 않은 합성 샘플도 10–20% flag되어 검출 한계를 정하지 못함.">
+          <line x1="16" y1="16" x2="16" y2="340" stroke="#9cc3bd" stroke-width="2"/>
+        <g>
+          <circle cx="16" cy="16" r="14" fill="#3f7f78"/><text class="num" x="16" y="21" text-anchor="middle" font-size="14" style="fill:#fff">1</text>
+          <text x="58" y="22" font-size="16" font-weight="700">GSE121212 · 147샘플</text>
+          <text class="sub" x="58" y="44" font-size="15">같은 환자 53/54쌍 회수, 오판 0/10,677</text>
+          <text class="sub" x="58" y="66" font-size="15">최소 depth 10M</text>
+        </g>
+        <g>
+          <circle cx="16" cy="102" r="14" fill="#3f7f78"/><text class="num" x="16" y="107" text-anchor="middle" font-size="14" style="fill:#fff">2</text>
+          <text x="58" y="108" font-size="16" font-weight="700">GSE121212 기반 합성 (혼합 샘플 1,992개)</text>
+          <text class="sub" x="58" y="130" font-size="15">10M 이상에서 2% 혼입 29–30/30 검출, 섞지 않은 샘플 오검출 0</text>
+          <text class="sub" x="58" y="152" font-size="15">매칭은 2M 이상에서 30% 혼입까지 1,260/1,260 유지, 50%에서 붕괴</text>
+        </g>
+        <g>
+          <circle cx="16" cy="188" r="14" fill="#3f7f78"/><text class="num" x="16" y="193" text-anchor="middle" font-size="14" style="fill:#fff">3</text>
+          <text x="58" y="194" font-size="16" font-weight="700">공개 4개 cohort (936샘플)</text>
+          <text class="sub" x="58" y="216" font-size="15">SNP 호출 위치 2,000개 이상인 쌍 기준</text>
+          <text class="sub" x="58" y="238" font-size="15">GSE157194 185/185 회수·오판 0/13,510,</text>
+          <text class="sub" x="58" y="260" font-size="15">저depth GSE154200 49/49·0/5,204.</text>
+          <text class="sub" x="58" y="282" font-size="15">재현되지 않은 2개 cohort는 공개 메타데이터</text>
+          <text class="sub" x="58" y="304" font-size="15">라벨 불일치와 부합(원인 미확정)</text>
+        </g>
+        <g>
+          <circle cx="16" cy="340" r="14" fill="#3f7f78"/><text class="num" x="16" y="345" text-anchor="middle" font-size="14" style="fill:#fff">4</text>
+          <text x="58" y="346" font-size="16" font-weight="700">Geuvadis + 1000 Genomes DNA 정답</text>
+          <text class="sub" x="58" y="368" font-size="15">donor 50명, run 130개: assignment 130/130</text>
+          <text class="sub" x="58" y="390" font-size="15">같은 사람 쌍 180/180, 다른 사람 쌍 0/8,200</text>
+          <text class="sub" x="58" y="412" font-size="15">혼입 선별은 섞지 않은 합성 샘플도 10–20% flag되어</text>
+          <text class="sub" x="58" y="434" font-size="15">검출 한계를 정하지 못함</text>
+        </g>
+        </svg>
+        <svg class="fig fig-m" viewBox="0 0 300 708" role="img" aria-label="검증 단계 네 가지. 1단계 GSE121212에서 같은 환자 53/54쌍 회수, 오판 0/10,677. 2단계 GSE121212 기반 합성에서 10M 이상 2% 혼입 29–30/30 검출, 섞지 않은 샘플 오검출 0. 3단계 공개 4개 cohort 936샘플, SNP 호출 위치 2,000개 이상인 쌍 기준 GSE157194 185/185 회수, 저depth GSE154200 49/49, 재현되지 않은 2개 cohort는 원인 미확정. 4단계 Geuvadis DNA 정답 대비 assignment 130/130, 혼입 선별은 섞지 않은 합성 샘플도 10–20% flag되어 검출 한계를 정하지 못함.">
+          <line x1="14" y1="14" x2="14" y2="508" stroke="#9cc3bd" stroke-width="2"/>
+        <g>
+          <circle cx="14" cy="14" r="12" fill="#3f7f78"/><text class="num" x="14" y="19" text-anchor="middle" font-size="14" style="fill:#fff">1</text>
+          <text x="40" y="20" font-size="15" font-weight="700">GSE121212 · 147샘플</text>
+          <text class="sub" x="40" y="40" font-size="14">같은 환자 53/54쌍 회수,</text>
+          <text class="sub" x="40" y="60" font-size="14">오판 0/10,677</text>
+          <text class="sub" x="40" y="80" font-size="14">최소 depth 10M</text>
+        </g>
+        <g>
+          <circle cx="14" cy="112" r="12" fill="#3f7f78"/><text class="num" x="14" y="117" text-anchor="middle" font-size="14" style="fill:#fff">2</text>
+          <text x="40" y="118" font-size="15" font-weight="700">GSE121212 기반 합성</text>
+          <text x="40" y="138" font-size="15" font-weight="700">(혼합 샘플 1,992개)</text>
+          <text class="sub" x="40" y="158" font-size="14">10M 이상에서 2% 혼입</text>
+          <text class="sub" x="40" y="178" font-size="14">29–30/30 검출,</text>
+          <text class="sub" x="40" y="198" font-size="14">섞지 않은 샘플 오검출 0</text>
+          <text class="sub" x="40" y="218" font-size="14">매칭은 2M 이상에서 30% 혼입까지</text>
+          <text class="sub" x="40" y="238" font-size="14">1,260/1,260 유지,</text>
+          <text class="sub" x="40" y="258" font-size="14">50%에서 붕괴</text>
+        </g>
+        <g>
+          <circle cx="14" cy="290" r="12" fill="#3f7f78"/><text class="num" x="14" y="295" text-anchor="middle" font-size="14" style="fill:#fff">3</text>
+          <text x="40" y="296" font-size="15" font-weight="700">공개 4개 cohort (936샘플)</text>
+          <text class="sub" x="40" y="316" font-size="14">SNP 호출 위치 2,000개</text>
+          <text class="sub" x="40" y="336" font-size="14">이상인 쌍 기준</text>
+          <text class="sub" x="40" y="356" font-size="14">GSE157194 185/185 회수·</text>
+          <text class="sub" x="40" y="376" font-size="14">오판 0/13,510,</text>
+          <text class="sub" x="40" y="396" font-size="14">저depth GSE154200</text>
+          <text class="sub" x="40" y="416" font-size="14">49/49·0/5,204.</text>
+          <text class="sub" x="40" y="436" font-size="14">재현되지 않은 2개 cohort는</text>
+          <text class="sub" x="40" y="456" font-size="14">공개 메타데이터 라벨 불일치와</text>
+          <text class="sub" x="40" y="476" font-size="14">부합(원인 미확정)</text>
+        </g>
+        <g>
+          <circle cx="14" cy="508" r="12" fill="#3f7f78"/><text class="num" x="14" y="513" text-anchor="middle" font-size="14" style="fill:#fff">4</text>
+          <text x="40" y="514" font-size="15" font-weight="700">Geuvadis + 1000 Genomes</text>
+          <text x="40" y="534" font-size="15" font-weight="700">DNA 정답</text>
+          <text class="sub" x="40" y="554" font-size="14">donor 50명, run 130개:</text>
+          <text class="sub" x="40" y="574" font-size="14">assignment 130/130</text>
+          <text class="sub" x="40" y="594" font-size="14">같은 사람 쌍 180/180,</text>
+          <text class="sub" x="40" y="614" font-size="14">다른 사람 쌍 0/8,200</text>
+          <text class="sub" x="40" y="634" font-size="14">혼입 선별은 섞지 않은</text>
+          <text class="sub" x="40" y="654" font-size="14">합성 샘플도 10–20%</text>
+          <text class="sub" x="40" y="674" font-size="14">flag되어 검출 한계를</text>
+          <text class="sub" x="40" y="694" font-size="14">정하지 못함</text>
+        </g>
+        </svg>
+        <figcaption>공개 데이터 네 단계 검증 요약. 같은 내용을 아래 목록에 글로도 적었습니다.</figcaption>
+      </figure>
+      <ol>
+        <li><strong>GSE121212 (147샘플)</strong>: 같은 환자 54쌍 중 53쌍 회수, 다른 사람 10,677쌍 오판 0, read 수를 줄여 본 최소 depth 10M</li>
+        <li><strong>GSE121212 기반 합성 (혼합 샘플 1,992개)</strong>: 10M 이상에서 2% 혼입 29–30/30 검출, 섞지 않은 샘플 오검출 0. 매칭은 2M 이상에서 30% 혼입까지 1,260/1,260 유지, 50%에서 붕괴</li>
+        <li><strong>공개 4개 cohort (936샘플)</strong>: SNP 호출 위치 2,000개 이상인 쌍 기준 GSE157194 185/185 회수·오판 0/13,510, 저depth GSE154200 49/49·0/5,204. 재현되지 않은 2개 cohort는 공개 메타데이터 라벨 불일치와 부합(원인 미확정)</li>
+        <li><strong>Geuvadis + 1000 Genomes DNA 정답 (donor 50명, run 130개)</strong>: RNA–DNA assignment 130/130, 같은 사람 쌍 180/180, 다른 사람 쌍 0/8,200. 혼입 선별은 섞지 않은 합성 샘플도 10–20% flag되어 검출 한계를 정하지 못함</li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="limits">
+      <h2 id="limits">한계</h2>
+      <ul>
+        <li>Geuvadis 검증은 donor 50명·세포주(LCL) 한 종류라 실패율 상한이 5.8%입니다.</li>
+        <li>DNA 정답 데이터의 합성 시험에서 섞지 않은 샘플도 일부 flag되어, 혼입 판정은 검토용 표시로만 씁니다.</li>
+        <li>5M read 미만에서는 혼입 선별을 쓸 수 없습니다.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="code">
+      <h2 id="code">코드·데이터</h2>
+      <ul>
+        <li>코드: <a href="#" aria-disabled="true">[GitHub 링크]</a></li>
+        <li><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE121212">GEO GSE121212</a></li>
+        <li><a href="https://www.ebi.ac.uk/ena/browser/view/PRJEB3366">Geuvadis (ENA PRJEB3366)</a></li>
+        <li><a href="https://github.com/brentp/somalier">somalier</a></li>
+      </ul>
+    </section>
+
+    <a class="back" href="../index.html#cases">← 처음으로</a>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">© 2026 [이름]</div>
+  </footer>
+  <script src="../js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bash → Nextflow 이전 · [이름]</title>
+  <meta name="description" content="과거 데이터를 만든 Bash pipeline과 새 Nextflow pipeline이 같은 결과를 내는지 축소 입력으로 대조했습니다.">
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&family=Noto+Sans+KR:wght@300;400;500;700&family=JetBrains+Mono:wght@500&display=swap">
+  <link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <div class="bar">
+      <a class="brand" href="../index.html">[이름]</a>
+      <nav class="site-nav" aria-label="주 메뉴">
+        <a href="../index.html#cases">생물정보학</a>
+        <a href="../side.html">사이드 프로젝트</a>
+        <a href="../index.html#contact">연락</a>
+      </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <h1><span class="l1">Bash →</span> <span class="l2">Nextflow 이전</span></h1>
+    <p class="summary">과거 데이터를 만든 Bash pipeline과 새 Nextflow pipeline이 같은 결과를 내는지 축소 입력으로 대조했습니다.</p>
+
+    <section aria-labelledby="problem">
+      <h2 id="problem">문제</h2>
+      <p>과거 산출물은 Bash pipeline으로, 새 산출물은 Nextflow로 만듭니다. 둘의 결과가 다르면 과거와 현재 데이터를 함께 분석할 수 없습니다.</p>
+    </section>
+
+    <section aria-labelledby="method">
+      <h2 id="method">방법</h2>
+      <ul>
+        <li>RNA-seq: 같은 축소 입력(2샘플 × 100,000 read pair)으로 두 pipeline을 돌려 산출물 5종을 줄 단위로 비교했습니다.</li>
+        <li>WES: 정렬과 variant calling을 module 단위로 옮기면서, module마다 기존 배포본과 산출물을 대조했습니다.</li>
+        <li>WES는 배포할 때마다 이전 배포본과 회귀 결과 표가 같은지 확인한 뒤에만 배포하게 했습니다.</li>
+      </ul>
+      <figure style="max-width:20rem">
+        <svg class="fig" viewBox="0 0 260 344" role="img" aria-label="RNA-seq pipeline 흐름: FASTQ, QC·trim, alignment, quantification, QC table 순서.">
+          <g fill="#ffffff" stroke="#3f7f78" stroke-width="1.5">
+            <rect x="20" y="8" width="220" height="44" rx="10"/>
+            <rect x="20" y="76" width="220" height="44" rx="10"/>
+            <rect x="20" y="144" width="220" height="44" rx="10"/>
+            <rect x="20" y="212" width="220" height="44" rx="10"/>
+            <rect x="20" y="280" width="220" height="44" rx="10"/>
+          </g>
+          <g text-anchor="middle" font-size="16" font-weight="600">
+            <text x="130" y="36">FASTQ</text>
+            <text x="130" y="104">QC·trim</text>
+            <text x="130" y="172">alignment</text>
+            <text x="130" y="240">quantification</text>
+            <text x="130" y="308">QC table</text>
+          </g>
+          <g fill="none" stroke="#3f7f78" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M130 54v20M124 68l6 6 6-6"/>
+            <path d="M130 122v20M124 136l6 6 6-6"/>
+            <path d="M130 190v20M124 204l6 6 6-6"/>
+            <path d="M130 258v20M124 272l6 6 6-6"/>
+          </g>
+        </svg>
+        <figcaption>RNA-seq pipeline의 처리 흐름.</figcaption>
+      </figure>
+    </section>
+
+    <section aria-labelledby="result">
+      <h2 id="result">결과</h2>
+      <div class="table-wrap">
+        <table>
+          <caption class="visually-hidden">RNA-seq 산출물 5종 비교</caption>
+          <thead><tr><th scope="col">산출물</th><th scope="col">비교 결과</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">counts</th><td>같음</td></tr>
+            <tr><th scope="row">counts summary</th><td>같음</td></tr>
+            <tr><th scope="row">strandedness</th><td>같음</td></tr>
+            <tr><th scope="row">microbe idxstats</th><td>같음</td></tr>
+            <tr><th scope="row">QC 표 (39열)</th><td>같음</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>실행 경로가 든 header 줄과 경로·수기 입력 열을 뺀 내용을 줄 단위로 비교했습니다.</p>
+      <p>RNA-seq 산출물 5종이 두 샘플 모두 같았습니다. WES도 옮긴 module마다 배포본과 산출물이 같았습니다.</p>
+    </section>
+
+    <section aria-labelledby="limits">
+      <h2 id="limits">한계</h2>
+      <ul>
+        <li>축소 입력 두 샘플로 확인했기 때문에 전체 depth와 다른 cohort에서의 동일성은 직접 보이지 않았습니다.</li>
+        <li>WES는 회귀용 축소 입력으로, variant calling은 chr20 한 염색체로 대조했습니다.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="code">
+      <h2 id="code">코드·데이터</h2>
+      <p>코드: 회사 내부 저장소라 공개하지 않습니다. 구조와 테스트 방식은 요청 시 설명드립니다.</p>
+    </section>
+
+    <a class="back" href="../index.html#cases">← 처음으로</a>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">© 2026 [이름]</div>
+  </footer>
+  <script src="../js/site.js"></script>
+</body>
+</html>
