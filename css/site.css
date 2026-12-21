@@ -133,6 +133,7 @@ body.home { background: var(--frame); padding: clamp(0px, 2.8vw, 40px); }
 .hero .btn-line { background: transparent; color: var(--hero-ink); border-color: rgb(230 242 236 / .4); }
 .hero .btn-line:hover { background: rgb(255 255 255 / .1); }
 .career { margin-top: 1.5rem; font-size: .8125rem; color: rgb(230 242 236 / .62); }
+.career .nw { white-space: nowrap; }
 
 /* 유리 카드 + 나선 */
 .helix-card {
